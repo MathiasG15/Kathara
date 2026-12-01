@@ -1,0 +1,7 @@
+# === INTERFACE ===
+ip link set eth0 up
+dhclient eth0
+
+
+apt update
+apt install lynx -y

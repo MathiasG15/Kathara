@@ -1,0 +1,14 @@
+# === INTERFACE ===
+ip link set eth0 up
+dhclient eth0
+
+
+until ping -c1 -W2 8.8.8.8 > /dev/null 2>&1; do
+  sleep 1
+done
+
+apt update
+apt install lynx -y
+
+
+

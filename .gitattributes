@@ -1,0 +1,5 @@
+* text=auto
+*.startup text eol=lf
+*.sh text eol=lf
+lab.conf text eol=lf
+*.conf text eol=lf

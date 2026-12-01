@@ -1,0 +1,29 @@
+# === INTERFACES ===
+
+ip addr add 10.0.1.1/30 dev eth0
+ip link set eth0 up
+
+ip addr add 10.0.2.1/30 dev eth1
+ip link set eth1 up
+
+ip addr add 10.0.3.1/30 dev eth2
+ip link set eth2 up
+
+ip link set eth3 up
+dhclient eth3
+
+# === ROUTING ===
+ip route add 10.0.1.0/29 via 10.0.1.2
+ip route add 10.0.2.0/30 via 10.0.2.2
+ip route add 10.0.3.0/30 via 10.0.3.2
+ip route add 10.0.0.0/25 via 10.0.1.2
+ip route add 172.22.168.0/21 via 10.0.3.2
+
+# === IP FORWARDING (OBLIGATOIRE) ===
+echo 1 > /proc/sys/net/ipv4/ip_forward
+
+# === DNS ===
+cp /shared/resolv.conf /etc/resolv.conf
+
+# === NAT ===
+iptables -t nat -A POSTROUTING -o eth3 -j MASQUERADE
